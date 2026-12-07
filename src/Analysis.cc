@@ -376,7 +376,7 @@ void Analysis::EndOfEventAction(const G4Event *anEvent)
 		for (auto item: Edep_sums)
 		{
 			channel = item.first;
-			G4double Edep_sum = item.second;
+			Edep = item.second;
 
 			if (textoutput)
 			{
@@ -395,7 +395,7 @@ void Analysis::EndOfEventAction(const G4Event *anEvent)
 					data_file << std::setprecision(5);
 					data_file << E_beam << "\t"
 							  << -1
-							  << "\t" << Edep_sum
+							  << "\t" << Edep
 							  << "\t" << -1
 							  << "\t" << -1
 							  << "\t" << -1
