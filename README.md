@@ -140,7 +140,7 @@ The relevant CMake options are:
 * `XercesC_INCLUDE_DIR` which should point to the `include/` subfolder of the Xerces installation, if Xerces wasn't installed in the default place
 * `XercesC_VERSION` which should be set to the version of Xerces you installed, if Xerces wasn't installed in the default place
 * `ROOT_DIR` which should point to the `cmake` subfolder of the ROOT installation
-* `Geant4_DIR` which should point to the `lib/cmake/Geant4/` subfolder of the Geant4 installation if Geant4 wasn't installed in the default place.
+* `Geant4_DIR` which should point to the `lib/cmake/Geant4/` or `lib64/cmake/Geant4` subfolder of the Geant4 installation if Geant4 wasn't installed in the default place.
 
 ```bash
 mkdir ~/grasshopper-build
