@@ -87,19 +87,12 @@ I don't know what determines when it's which; you just have to look inside the i
 
 ### Installing Geant4
 
-Now you need to install Geant4.  For this, you'll need Expat.  IDK what Expat is, but most systems have it already installed so you probably don't have to worry about installing it.
-But if you're on the Engaging cluster you need to load it as a module, and it's hidden.  So first you have to search for it with
-```bash
-module --show_hidden spider expat
-```
-and then you have to `module load` one of the available versions that comes up.
-If you have issues, an alternative approach is to configure Geant4 to use its internal copy of Expat with `-D GEANT4_USE_SYSTEM_EXPAT=OFF`
-
-Then you can move on to Geant4 itself.  Download the source, then configure it with CMake, then build it with Make, then install it with Make.
+Now you need to install Geant4.  Download the source, then configure it with CMake, then build it with Make, then install it with Make.
 There are many CMake options for Geant4, but the important ones are:
 * `GEANT4_USE_GDML` which Grasshopper requires be set to `ON`
 * `GEANT4_INSTALL_DATA` which must be set to `ON` but is off by default for some reason
 * `GEANT4_BUILD_MULTITHREADED` which you presumably want `ON`, especially if you're building on a cluster
+* `GEANT4_USE_SYSTEM_EXPAT` which should be set to `OFF` so that Geant4 will use Expat when it needs Expat instead of whining that it wants a different Expat
 * `CMAKE_PREFIX_PATH` which must point to Xerces if Xerces wasn't installed in the default place
 
 The build step takes a while here, so you might want to move it into a Slurm partition if you're on a shared computing cluster.
@@ -107,7 +100,7 @@ The build step takes a while here, so you might want to move it into a Slurm par
 ```bash
 mkdir ~/geant4-build
 cd ~/geant4-build
-cmake -D GEANT4_USE_GDML=ON -D GEANT4_INSTALL_DATA=ON -D GEANT4_BUILD_MULTITHREADED=ON -D CMAKE_PREFIX_PATH=~/xerces-install -D CMAKE_INSTALL_PREFIX=~/geant4-install ~/geant4-src
+cmake -D GEANT4_USE_GDML=ON -D GEANT4_INSTALL_DATA=ON -D GEANT4_BUILD_MULTITHREADED=ON -D GEANT4_USE_SYSTEM_EXPAT=OFF -D CMAKE_PREFIX_PATH=~/xerces-install -D CMAKE_INSTALL_PREFIX=~/geant4-install ~/geant4-src
 sbatch --time=2:00:00 --wrap="make && make install"
 ```
 
